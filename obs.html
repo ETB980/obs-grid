@@ -7,7 +7,7 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
     body {
-      background-color: transparent; /* Blue screen for OBS Color Key */
+      background-color: transparent; /* Transparent for Streamlabs Mobile / OBS */
       display: flex;
       justify-content: center;
       align-items: center;
@@ -51,7 +51,8 @@
     .grid-pages-track {
       display: flex;
       flex-direction: column;
-      transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1);
+      /* Slower 1.4-second smooth scroll between sets of 100 */
+      transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .grid-page {
       display: grid;
@@ -94,9 +95,11 @@
   </div>
 
   <script>
-    // Change this to your own secret room ID
-    const ROOM_ID = "glagglewaresiscool";
-    const PAUSE_MS = 1800; // 1.8 seconds pause between sets of 100
+    // Must match ROOM_ID in remote.html
+    const ROOM_ID = "my-secret-room-1000";
+
+    // Total time per page in milliseconds (1400ms scroll + 3500ms pause = 4900ms)
+    const PAUSE_MS = 4900;
 
     const TOTAL_NUMBERS = 1000;
     const PER_PAGE = 100;
@@ -119,16 +122,7 @@
         const tile = document.createElement('div');
         tile.id = `tile-${num}`;
         tile.textContent = num;
-        tile.className = `tile ${tiles[num] ? 'active' : 'remaining'}`;
-        pageDiv.appendChild(tile);
-      }
-      pagesTrack.appendChild(pageDiv);
-    }
-
-    function updateUI() {
-      let completed = 0;
-      for (let i = 1; i <= TOTAL_NUMBERS; i++) {
-        const tile = document.getElementById(`tile-${i}`);
+        tile.className = `tile ${tiles[num] ? 'active' : 'remaining'}`; pageDiv.appendChild(tile); } pagesTrack.appendChild(pageDiv); }  function updateUI() { let completed = 0; for (let i = 1; i <= TOTAL_NUMBERS; i++) { const tile = document.getElementById(`tile-${i}`);
         if (tiles[i]) {
           tile.className = 'tile active';
           completed++;
@@ -138,14 +132,8 @@
       }
       const remaining = TOTAL_NUMBERS - completed;
       headerText.textContent = `${remaining} Number${remaining === 1 ? '' : 's'} Remain`;
-      progressFill.style.width = `${(completed / TOTAL_NUMBERS) * 100}%`;
-      localStorage.setItem('obsGrid1000', JSON.stringify(tiles));
-    }
-
-    function goToPage(pageIndex) {
-      currentPage = pageIndex % TOTAL_PAGES;
-      pagesTrack.style.transform = `translateY(-${currentPage * 456}px)`;
-      pageIndicator.textContent = `${currentPage * 100 + 1} – ${(currentPage + 1) * 100}`;
+      progressFill.style.width = `${(completed / TOTAL_NUMBERS) * 100}\%`; localStorage.setItem('obsGrid1000', JSON.stringify(tiles)); }  function goToPage(pageIndex) { currentPage = pageIndex \% TOTAL_PAGES; pagesTrack.style.transform = `translateY(-${currentPage * 456}px)`;
+      pageIndicator.textContent = `${currentPage * 100 + 1} –${(currentPage + 1) * 100}`;
     }
 
     setInterval(() => {
